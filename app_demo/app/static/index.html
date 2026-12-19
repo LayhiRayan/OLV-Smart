@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLV · Maladies de l’olivier</title>
+<style>
+:root{--g0:#143a20;--g1:#1F4D2B;--g2:#3E7D32;--g3:#E8F0E4;--g4:#8bc34a;--bg:#F3F6EE;--ink:#16261d;--mut:#5B6B63;--line:#DDE5D8;--amb:#E09A22;--r:22px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#cfe6bf;top:-120px;right:-100px}
+.b2{width:460px;height:460px;background:#f6e3b5;bottom:-140px;left:-120px;animation-duration:24s}
+@keyframes float{to{transform:translate(-40px,50px) scale(1.08)}}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(110deg,rgba(20,58,32,.94),rgba(62,125,50,.92));backdrop-filter:blur(18px) saturate(160%);color:#fff;padding:14px 32px;display:flex;align-items:center;gap:20px;box-shadow:0 8px 28px rgba(20,58,32,.28);border-bottom:1px solid rgba(255,255,255,.18)}
+header img{height:52px;background:#fff;border-radius:12px;padding:4px 10px}
+header h1{font-size:21px;font-weight:700;letter-spacing:-.2px}
+header p{font-size:13.5px;opacity:.85;margin-top:2px}
+header .pill{margin-left:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:13px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9be77a;box-shadow:0 0 0 0 rgba(155,231,122,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(155,231,122,0)}100%{box-shadow:0 0 0 0 rgba(155,231,122,0)}}
+main{max-width:1180px;margin:0 auto;padding:34px 24px 70px}
+.hero{text-align:center;margin:8px 0 28px}
+.hero h2{font-size:clamp(28px,4.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.035em}
+.hero h2 span{background:linear-gradient(100deg,var(--g2),var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin-top:12px;font-size:17px;max-width:680px;margin-inline:auto;line-height:1.5}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 14px 40px rgba(31,77,43,.09)}
+.panel{padding:28px;margin-top:22px}
+.drop{display:block;padding:42px 24px;text-align:center;border:2.5px dashed #b4cbab;border-radius:var(--r);background:linear-gradient(180deg,#fbfdf9,#f0f6ec);cursor:pointer;transition:transform .35s var(--ease),border-color .2s,box-shadow .3s,background .2s}
+.drop:hover,.drop.over{border-color:var(--g2);background:#eef7ea;transform:translateY(-3px);box-shadow:0 18px 40px rgba(62,125,50,.18)}
+.drop.over{transform:scale(1.015)}
+.drop:active{transform:scale(.99)}
+.drop .ico{font-size:56px;line-height:1;display:inline-block;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.drop b{display:block;font-size:20px;margin-top:10px}
+.drop small{color:var(--mut);font-size:14px}
+.thumb{margin:16px auto 0;display:none;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 18px 8px 8px;font-size:14px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.06);animation:pop .5s var(--ease)}
+.thumb.on{display:inline-flex}
+.thumb img,.thumb video{width:78px;height:56px;object-fit:cover;border-radius:10px;background:#000}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.opts{display:flex;gap:28px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:22px}
+.opt{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:6px;min-width:240px}
+.opt output{color:var(--g1);font-weight:700}
+input[type=range]{accent-color:var(--g2);width:100%}
+select{padding:9px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;background:#fff}
+.btn{display:inline-block;margin-top:24px;background:linear-gradient(110deg,var(--g1),var(--g2));color:#fff;border:0;border-radius:15px;padding:16px 38px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 12px 26px rgba(62,125,50,.38);transition:transform .25s var(--ease),box-shadow .25s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%)}
+.btn:not(:disabled):hover::after{transform:translateX(120%);transition:transform .8s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--g1);border:1.5px solid var(--g2);box-shadow:none;padding:11px 22px;font-size:15px;margin:0}
+.hide{display:none!important}
+#busy,#res{scroll-margin-top:92px}
+/* ------- studio de traitement ------- */
+.studio{padding:26px;margin-top:22px;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.st{flex:1;min-width:120px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#eef3ea;color:var(--mut);font-size:14px;font-weight:600;transition:background .4s,color .4s,transform .4s var(--ease)}
+.st i{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;border:2px solid #cfdcc8;transition:.4s}
+.st.on{background:linear-gradient(110deg,var(--g1),var(--g2));color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(62,125,50,.3)}
+.st.on i{border-color:#fff;color:var(--g1);animation:pulse 1.4s infinite}
+.st.ok{background:var(--g3);color:var(--g1)}.st.ok i{background:var(--g2);border-color:var(--g2);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,255,255,.28)}}
+.stage{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:center}
+.view{position:relative;border-radius:18px;overflow:hidden;background:#0d1a12;aspect-ratio:16/10;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.view img{width:100%;height:100%;object-fit:contain;display:block}
+.scan{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,rgba(155,231,122,.35),rgba(155,231,122,.75));border-bottom:2px solid #b8f59a;animation:scan 2.2s linear infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes scan{to{top:100%}}
+.view::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 55%,rgba(0,0,0,.35));pointer-events:none}
+.corner{position:absolute;width:26px;height:26px;border:3px solid #b8f59a;z-index:2;opacity:.9}
+.c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.c3{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 8px}.c4{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.vtag{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(10,25,15,.7);backdrop-filter:blur(8px);color:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;display:flex;gap:7px;align-items:center}
+.vtag::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff5a4d;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.side{display:flex;flex-direction:column;align-items:center;gap:16px}
+.ringwrap{position:relative;width:170px;height:170px}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.rb{stroke:var(--g3)}
+.rf{stroke:url(#gr);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset .5s var(--ease);filter:drop-shadow(0 0 6px rgba(139,195,74,.55))}
+.rt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rt b{font-size:44px;font-weight:800;color:var(--g1);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.rt small{color:var(--mut);font-size:13px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.mini div{background:var(--g3);border-radius:14px;padding:10px 8px;text-align:center}
+.mini b{display:block;font-size:26px;font-weight:800;color:var(--g1);font-variant-numeric:tabular-nums}
+.mini span{font-size:11.5px;color:var(--mut);line-height:1.2;display:block}
+#bs{color:var(--mut);font-size:13.5px;text-align:center;min-height:18px}
+.live2{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;margin-top:26px}
+.live2 h4{font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.lrow{display:grid;grid-template-columns:auto 150px 1fr 34px;gap:10px;align-items:center;margin-bottom:9px;font-size:14px;animation:pop .5s var(--ease)}
+.lrow i{width:12px;height:12px;border-radius:4px}
+.lrow .tr{height:12px;background:#edf2e9;border-radius:99px;overflow:hidden}
+.lrow .tr u{display:block;height:100%;border-radius:99px;width:0;transition:width .7s var(--ease);text-decoration:none}
+.lrow b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+#lc{width:100%;height:170px;display:block;background:linear-gradient(180deg,#fbfdf9,#f1f6ee);border-radius:14px;border:1px solid var(--line)}
+/* ------- resultats ------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.rv.in{opacity:1;transform:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,#eaf3e5,#f7fbf4);border:1px solid var(--line);border-left:7px solid var(--g2);box-shadow:0 8px 20px rgba(31,77,43,.07)}
+.kpi b{font-size:48px;line-height:1;color:var(--g1);display:block;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mut)}
+h3{font-size:20px;margin:34px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+h3::before{content:"";width:7px;height:22px;background:var(--amb);border-radius:4px}
+.dis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.d{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.04);transition:transform .35s var(--ease),box-shadow .35s}
+.d:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.09)}
+.d .top{display:flex;align-items:center;gap:12px}.d .top i{width:14px;height:40px;border-radius:7px}
+.d b{font-size:32px;line-height:1;font-variant-numeric:tabular-nums}.d span{display:block;font-size:14px;color:var(--mut)}
+.d .tr{height:7px;background:#edf2e9;border-radius:99px;margin-top:12px;overflow:hidden}
+.d .tr u{display:block;height:100%;border-radius:99px;transform-origin:left;animation:grow 1.1s var(--ease) both;animation-delay:.3s;text-decoration:none}
+@keyframes grow{from{transform:scaleX(0)}}
+.viz{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center}
+.donut{width:100%;max-width:290px;margin:auto;display:block}
+.donut circle.seg{fill:none;stroke-width:26;transition:stroke-dasharray 1.3s var(--ease)}
+.donut text{text-anchor:middle;font-family:inherit}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+@media(max-width:900px){.split,.stage,.live2,.viz{grid-template-columns:1fr}header{flex-wrap:wrap}.lrow{grid-template-columns:auto 110px 1fr 30px}}
+.cmp{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.cmp img{width:100%;display:block}
+.cmp .top{position:absolute;inset:0;cursor:zoom-in;animation:wipe 1.5s var(--ease) .15s both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#b8f59a;box-shadow:0 0 18px 3px rgba(184,245,154,.9);left:0;animation:bar 1.5s var(--ease) .15s both}
+@keyframes bar{from{left:0;opacity:1}to{left:100%;opacity:0}}
+video{width:100%;border-radius:18px;background:#000;box-shadow:0 14px 36px rgba(0,0,0,.2)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.fig{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.07);cursor:zoom-in;transition:transform .4s var(--ease),box-shadow .4s}
+.fig:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 34px rgba(0,0,0,.14)}
+.fig img{width:100%;height:190px;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.fig:hover img{transform:scale(1.06)}.fig{overflow:hidden}
+.fig.cap img{height:230px}
+.fig figcaption{padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff;position:relative}
+.tag{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+.fig small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.cb{display:inline-block;vertical-align:middle;width:70px;height:7px;background:#edf2e9;border-radius:9px;margin-right:8px;overflow:hidden}
+.cb u{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g4));transform-origin:left;animation:grow 1s var(--ease) both;animation-delay:calc(var(--i,0)*45ms + .4s);text-decoration:none}
+.chart{width:100%;height:240px}
+.chart rect.tb{transform-box:fill-box;transform-origin:50% 100%;animation:up .8s var(--ease) both;animation-delay:calc(var(--i)*14ms)}
+@keyframes up{from{transform:scaleY(0)}}
+.note{margin-top:30px;padding:16px 20px;border-radius:14px;background:#FCEFD6;color:#6b4a00;font-size:14px;line-height:1.5}
+#lb{position:fixed;inset:0;background:rgba(10,20,14,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:30px}
+#lb.on{display:flex;animation:fade .25s}
+#lb img{max-width:100%;max-height:100%;border-radius:12px;animation:pop .45s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.err{color:#b3261e;font-weight:600}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 40px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.blob,.scan{display:none}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<header>
+  <img src="/static/logo.png" alt="EMSI">
+  <div><h1>OLV · Maladies de l’olivier</h1><p>Projet Microservices et Deep Learning · Groupe 3 / Sujet 3.2</p></div>
+  <div class="pill"><span class="dot"></span><span id="dev">modèle : YOLO11n vue lointaine</span></div>
+</header>
+<main>
+  <section class="hero"><h2>Déposez une <span>image</span> ou une <span>vidéo</span> d’olivier</h2>
+  <p>Le modèle repère chaque lésion, donne le nom de la maladie et, pour une vidéo, compte les lésions une seule fois.</p></section>
+
+  <section class="card panel" id="up">
+    <label class="drop" id="drop" for="f"><div class="ico">🫒</div><b>Glissez votre fichier ici ou cliquez pour choisir</b>
+      <small>Image (JPG, PNG) ou vidéo (MP4, MOV, AVI) · 300 Mo au plus</small><br>
+      <span class="thumb" id="thumb"><span id="tm"></span><span id="fname"></span></span></label>
+    <input type="file" id="f" accept="image/*,video/*" class="hide">
+    <div class="opts">
+      <div class="opt">Sensibilité de détection : <output id="cv">35 %</output>
+        <input type="range" id="conf" min="10" max="80" value="35"><small>Plus bas = plus de lésions trouvées, plus de fausses alertes.</small></div>
+      <div class="opt" id="modewrap">Vitesse d’analyse (vidéo)
+        <select id="mode"><option value="rapide">Rapide (3 images/s)</option><option value="equilibre" selected>Équilibré (6 images/s)</option><option value="precis">Précis (12 images/s)</option></select></div>
+    </div>
+    <div style="text-align:center"><button class="btn" id="go" disabled>Analyser</button></div>
+  </section>
+
+  <section class="card studio hide" id="busy">
+    <div class="steps" id="steps"></div>
+    <div class="stage">
+      <div class="view"><img id="pv" alt=""><div class="scan"></div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="vtag" id="vtag">Aperçu en direct</div></div>
+      <div class="side">
+        <div class="ringwrap"><svg viewBox="0 0 120 120" class="ring"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E7D32"/><stop offset="1" stop-color="#9be77a"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="54"/><circle class="rf" id="rf" cx="60" cy="60" r="54"/></svg>
+          <div class="rt"><div><b id="pct">0</b><small> %</small></div></div></div>
+        <div class="mini"><div><b id="k1">0</b><span>lésions suivies</span></div><div><b id="k2">0</b><span>détections dans l’image</span></div><div><b id="k3">0</b><span>images analysées</span></div></div>
+        <div id="bs"></div>
+      </div>
+    </div>
+    <div class="live2" id="live2">
+      <div><h4>Lésions par maladie, en direct</h4><div id="lbars"><div class="empty">Aucune lésion confirmée pour l’instant…</div></div></div>
+      <div><h4>Détections par image analysée</h4><svg id="lc" viewBox="0 0 600 170" preserveAspectRatio="none"></svg></div>
+    </div>
+  </section>
+  <section class="card panel hide" id="res"></section>
+  <div class="note"><b>Prototype académique.</b> Modèle entraîné sur 4 880 images (7 classes). Les résultats sont plus fiables pour l’anthracnose, l’œil de paon et la tuberculose que pour le psylle et la mouche de l’olivier, peu représentés dans les données. L’aculus n’a pas de vraies boîtes d’entraînement. Ce n’est pas un diagnostic : faites confirmer par un agronome.</div>
+</main>
+<footer>EMSI · Rayan Layhi · Hatim Koubri · Rafik Ait Ichou</footer>
+<div id="lb"><img id="lbi"></div>
+<script>
+const $=id=>document.getElementById(id);let file=null,objUrl=null;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* compteur qui repart de la valeur affichee (jamais d'un saut) */
+function tween(el,to,fmt=v=>Math.round(v),d=650){to=+to;const from=el._v??0;if(REDUCED||from===to){el._v=to;el.textContent=fmt(to);return}
+  cancelAnimationFrame(el._r);const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el._v=from+(to-from)*e;el.textContent=fmt(el._v);if(k<1)el._r=requestAnimationFrame(f);else{el._v=to;el.textContent=fmt(to)}};el._r=requestAnimationFrame(f)}
+fetch('/api/health').then(r=>r.json()).then(h=>{$('dev').textContent='YOLO11n vue lointaine · '+h.imgsz+' px · '+(h.device.startsWith('cuda')?'GPU':'CPU')});
+$('conf').oninput=e=>$('cv').textContent=e.target.value+' %';
+function pick(f){if(!f)return;file=f;if(objUrl)URL.revokeObjectURL(objUrl);objUrl=URL.createObjectURL(f);const v=f.type.startsWith('video');
+  $('tm').innerHTML=v?`<video src="${objUrl}#t=0.5" muted playsinline></video>`:`<img src="${objUrl}">`;
+  $('fname').innerHTML=`<b>${esc(f.name)}</b><br><small>${f.size>1e6?(f.size/1e6).toFixed(1)+' Mo':Math.round(f.size/1e3)+' Ko'} · ${v?'vidéo':'image'}</small>`;
+  const t=$('thumb');t.classList.remove('on');void t.offsetWidth;t.classList.add('on');$('go').disabled=false;$('modewrap').style.opacity=v?1:.35}
+$('f').onchange=e=>pick(e.target.files[0]);
+const dr=$('drop');['dragenter','dragover'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+document.addEventListener('click',e=>{const t=e.target;if(t.matches('[data-zoom]')){$('lbi').src=t.dataset.zoom;$('lb').classList.add('on')}else if(t.closest('#lb'))$('lb').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('lb').classList.remove('on')});
+/* ---------- etapes + progression ---------- */
+let STEPS=[];
+function setSteps(names,active){STEPS=names;$('steps').innerHTML=names.map((n,i)=>`<div class="st ${i<active?'ok':i==active?'on':''}"><i>${i<active?'✓':i+1}</i>${n}</div>`).join('')}
+let shown=0;
+function setPct(p){p=Math.max(0,Math.min(1,p));$('rf').style.strokeDashoffset=339.3*(1-p);tween($('pct'),Math.round(p*100),v=>Math.round(v),400)}
+function openBusy(video){$('busy').classList.remove('hide');$('res').classList.add('hide');$('live2').classList.toggle('hide',!video);
+  $('pv').src=video?'':objUrl;$('vtag').textContent=video?'Aperçu en direct':'Analyse de l’image';
+  ['k1','k2','k3'].forEach(k=>{$(k)._v=0;$(k).textContent='0'});$('lbars').innerHTML='<div class="empty">Aucune lésion confirmée pour l’instant…</div>';$('lc').innerHTML='';$('lbars')._rows={};
+  setPct(0);$('busy').scrollIntoView({behavior:'smooth',block:'start'})}
+/* ---------- envoi ---------- */
+$('go').onclick=()=>{if(!file)return;const isV=file.type.startsWith('video');const fd=new FormData();fd.append('file',file);fd.append('conf',$('conf').value/100);if(isV)fd.append('mode',$('mode').value);
+  $('go').disabled=true;openBusy(isV);setSteps(isV?['Envoi','Détection et suivi','Vidéo annotée','Captures']:['Envoi','Détection','Annotation'],0);
+  const x=new XMLHttpRequest();x.open('POST',isV?'/api/video':'/api/image');
+  x.upload.onprogress=e=>{if(e.lengthComputable){const q=e.loaded/e.total;setPct(q*(isV?0.1:0.3));$('bs').textContent='Envoi du fichier · '+Math.round(q*100)+' %'}};
+  x.upload.onload=()=>{if(!isV){setSteps(['Envoi','Détection','Annotation'],1);fakeProgress()}};
+  x.onload=()=>{if(x.status!=200){fail(x.responseText);return}const j=JSON.parse(x.responseText);
+    if(isV){setSteps(STEPS,1);poll(j.id)}else{stopFake();setSteps(STEPS,3);setPct(1);setTimeout(()=>{$('busy').classList.add('hide');show(j);$('go').disabled=false},550)}};
+  x.onerror=()=>fail('Connexion impossible');x.send(fd)};
+let fk=null;function fakeProgress(){let p=.3,t0=Date.now();$('bs').textContent='Le modèle analyse l’image…';fk=setInterval(()=>{p+=(0.93-p)*0.07;setPct(p);if(Date.now()-t0>900&&STEPS.length)setSteps(STEPS,2)},150)}
+function stopFake(){clearInterval(fk)}
+function fail(t){stopFake();$('busy').classList.add('hide');$('res').classList.remove('hide');let m=t;try{m=JSON.parse(t).detail}catch(e){}$('res').innerHTML='<p class="err">Erreur : '+esc(m)+'</p>';$('go').disabled=false}
+/* ---------- suivi en direct (video) ---------- */
+function poll(id){let busyImg=false,t0=Date.now();const it=setInterval(async()=>{let j;try{j=await (await fetch('/api/jobs/'+id)).json()}catch(e){return}
+  if(j.status=='running'){const L=j.live,st=j.stage||'detect';
+    const idx={detect:1,encode:2,captures:3}[st];setSteps(STEPS,idx);
+    const p=st=='detect'?0.1+0.8*(j.progress||0):st=='encode'?0.92:0.97;setPct(p);
+    if(L){tween($('k1'),L.suivies);tween($('k2'),L.now);tween($('k3'),L.n);
+      const el=(Date.now()-t0)/1000,pr=j.progress||0.001,eta=Math.max(0,Math.round(el/pr-el));
+      $('bs').textContent=st=='detect'?`Image ${L.n} / ${L.expected} · reste environ ${eta} s`:st=='encode'?'Encodage de la vidéo annotée…':'Préparation des captures…';
+      if(!busyImg){busyImg=true;const im=new Image();im.onload=()=>{$('pv').src=im.src;busyImg=false};im.onerror=()=>busyImg=false;im.src=`/api/files/${id}/live.jpg?v=${L.v}`}
+      liveBars(L.counts);liveChart(L.series,L.expected_s)}
+    else $('bs').textContent='Démarrage du modèle…'}
+  else{clearInterval(it);if(j.status=='error'){fail(j.error);return}setSteps(STEPS,4);setPct(1);setTimeout(()=>{$('busy').classList.add('hide');$('go').disabled=false;show(j.result)},600)}},500)}
+function liveBars(c){const box=$('lbars');box._rows=box._rows||{};if(!c.length)return;if(box.querySelector('.empty'))box.innerHTML='';const mx=Math.max(1,...c.map(x=>x.nombre));
+  c.forEach(x=>{let r=box._rows[x.classe];if(!r){r=document.createElement('div');r.className='lrow';r.innerHTML=`<i style="background:${x.couleur}"></i><span>${esc(x.nom)}</span><div class="tr"><u style="background:${x.couleur}"></u></div><b>0</b>`;box.appendChild(r);box._rows[x.classe]=r}
+    r.querySelector('u').style.width=(100*x.nombre/mx)+'%';tween(r.querySelector('b'),x.nombre)})}
+function liveChart(s,n){if(!s||s.length<2)return;const W=600,H=170,pd=14,mx=Math.max(3,...s),N=Math.max(n,s.length)-1;
+  const pts=s.map((v,i)=>[pd+(W-2*pd)*i/N,H-pd-(H-2*pd)*v/mx]);const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+  let g='';for(let k=1;k<4;k++){const y=pd+(H-2*pd)*k/4;g+=`<line x1="${pd}" x2="${W-pd}" y1="${y}" y2="${y}" stroke="#e1e9dc" stroke-dasharray="3 5"/>`}
+  const last=pts[pts.length-1];
+  $('lc').innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7D32" stop-opacity=".45"/><stop offset="1" stop-color="#3E7D32" stop-opacity="0"/></linearGradient></defs>${g}
+   <path d="M${pts[0][0]},${H-pd} L${line} L${last[0]},${H-pd}Z" fill="url(#ar)"/><path d="M${line}" fill="none" stroke="#2f6b2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+   <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="#fff" stroke="#2f6b2a" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="${W-pd}" y="14" text-anchor="end" font-size="11" fill="#5B6B63">max ${mx}</text>`}
+/* ---------- resultats ---------- */
+function bars(a){if(!a.length)return '<p style="color:var(--mut)">Aucune maladie détectée avec cette sensibilité. Essayez de la baisser.</p>';const mx=Math.max(...a.map(m=>m.nombre));
+  return '<div class="dis">'+a.map((m,i)=>`<div class="d rv" style="--i:${i}"><div class="top"><i style="background:${m.couleur}"></i><div><b data-to="${m.nombre}">0</b><span>${esc(m.nom)}</span></div></div><div class="tr"><u style="background:${m.couleur};width:${100*m.nombre/mx}%"></u></div></div>`).join('')+'</div>'}
+function donut(a,total){const C=2*Math.PI*80;let off=0;const segs=a.map(m=>{const l=C*m.nombre/total;const s=`<circle class="seg" cx="110" cy="110" r="80" stroke="${m.couleur}" stroke-dasharray="0 ${C}" data-len="${l}" data-c="${C}" stroke-dashoffset="${-off}" transform="rotate(-90 110 110)"/>`;off+=l;return s}).join('');
+  return `<svg class="donut" viewBox="0 0 220 220"><circle cx="110" cy="110" r="80" fill="none" stroke="#edf2e9" stroke-width="26"/>${segs}<text x="110" y="118" font-size="44" font-weight="800" fill="#1F4D2B" data-to="${total}">0</text><text x="110" y="140" font-size="12" fill="#5B6B63">lésions</text></svg>`}
+function show(r){const R=$('res');R.classList.remove('hide');let h='';let i=0;const rv=()=>`rv" style="--i:${i++}`;
+ if(r.type=='image'){
+  h=`<div class="kpis"><div class="kpi ${rv()}"><b data-to="${r.total}">0</b><span>lésion(s) détectée(s)</span></div><div class="kpi ${rv()}"><b data-to="${r.par_maladie.length}">0</b><span>type(s) de maladie</span></div></div>
+  <h3>Résultat</h3><div class="split"><div class="cmp ${rv()}"><img src="${objUrl}" alt="original"><img class="top" src="${r.image}" data-zoom="${r.image}" alt="analysée"></div><div>${bars(r.par_maladie)}
+  <h3>Détails</h3><table><tr><th>Maladie</th><th>Confiance</th></tr>${[...r.detections].sort((a,b)=>b.conf-a.conf).map((d,k)=>`<tr><td>${esc(d.nom)}</td><td><span class="cb" style="--i:${k}"><u style="width:${d.conf*100}%"></u></span>${Math.round(d.conf*100)} %</td></tr>`).join('')}</table></div></div>`;
+ }else{
+  h=`<div class="kpis"><div class="kpi ${rv()}"><b data-to="${r.total}">0</b><span>lésions comptées (suivies une seule fois)</span></div><div class="kpi ${rv()}"><b data-to="${r.par_maladie.length}">0</b><span>type(s) de maladie</span></div><div class="kpi ${rv()}"><b data-to="${r.duree}" data-dec="1">0</b><span>secondes · ${r.images_analysees} images analysées</span></div></div>
+  <h3>Nombre de lésions par maladie</h3>${r.par_maladie.length?`<div class="viz"><div class="rv" style="--i:1">${donut(r.par_maladie,r.total)}</div>${bars(r.par_maladie)}</div>`:bars([])}
+  ${r.video?`<h3>Vidéo annotée</h3><video class="rv" src="${r.video}" controls playsinline></video>`:''}
+  ${r.captures.length?`<h3>Captures de la vidéo, une par maladie</h3><div class="gal">${r.captures.map((c,k)=>`<figure class="fig cap rv" style="--i:${k}"><img src="${c.image}" data-zoom="${c.image}"><figcaption><span><span class="tag" style="background:${c.couleur}"></span><b>${esc(c.nom)}</b></span><small>à ${c.seconde} s</small></figcaption></figure>`).join('')}</div>`:''}
+  ${r.recadrages.length?`<h3>Lésions suivies (meilleure vue de chacune)</h3><div class="gal">${r.recadrages.map((c,k)=>`<figure class="fig rv" style="--i:${k%6}"><img src="${c.image}" data-zoom="${c.image}"><figcaption><span><span class="tag" style="background:${c.couleur}"></span>${esc(c.nom)}</span><small>${Math.round(c.conf*100)} % · ${c.seconde} s</small></figcaption></figure>`).join('')}</div>`:''}
+  <h3>Chronologie</h3><svg id="ch" class="chart rv"></svg>
+  <h3>Liste des lésions</h3><table class="rv"><tr><th>N°</th><th>Maladie</th><th>Début</th><th>Fin</th><th>Confiance</th></tr>${r.pistes.map(p=>`<tr><td>#${p.piste}</td><td>${esc(p.nom)}</td><td>${p.debut} s</td><td>${p.fin} s</td><td>${Math.round(p.conf*100)} %</td></tr>`).join('')}</table>`;
+ }
+ R.innerHTML=h+'<div style="margin-top:26px;text-align:center"><button class="btn ghost" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Analyser un autre fichier ↑</button></div>';
+ if(r.type=='video')chart(r);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
+   el.querySelectorAll('[data-to]').forEach(n=>tween(n,n.dataset.to,v=>(+n.dataset.dec?v.toFixed(1):Math.round(v)),900));if(el.dataset.to)tween(el,el.dataset.to,v=>(+el.dataset.dec?v.toFixed(1):Math.round(v)),900);
+   el.querySelectorAll('.seg').forEach(s=>s.setAttribute('stroke-dasharray',s.dataset.len+' '+(s.dataset.c-s.dataset.len)))}),{threshold:.15});
+ R.querySelectorAll('.rv').forEach(e=>io.observe(e));R.scrollIntoView({behavior:'smooth'})}
+function chart(r){const svg=$('ch');const W=1100,H=240,m={l:40,r:10,t:10,b:28};svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const names=['peacock_spot','aculus','anthracnose','black_scale','psyllid','tuberculosis','olive_fly'];const col={};r.par_maladie.forEach(p=>col[p.classe]=p.couleur);
+ const act=names.filter(n=>col[n]);const T=r.chronologie;const mx=Math.max(2,...T.map(t=>act.reduce((a,n)=>a+t[n],0)));const bw=(W-m.l-m.r)/T.length;let s='';
+ for(let g=0;g<=4;g++){const y=m.t+(H-m.t-m.b)*(1-g/4);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#e6ece2"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#5B6B63">${Math.round(mx*g/4*10)/10}</text>`}
+ T.forEach((t,i)=>{let y=H-m.b;act.forEach(n=>{const h=(H-m.t-m.b)*t[n]/mx;if(h>0){y-=h;s+=`<rect class="tb" style="--i:${i}" x="${m.l+i*bw+1}" y="${y}" width="${Math.max(1,bw-2)}" height="${h}" fill="${col[n]}" rx="2"/>`}});
+  if(T.length<=40||i%Math.ceil(T.length/20)==0)s+=`<text x="${m.l+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5B6B63">${t.s}s</text>`});
+ svg.innerHTML=s}
+</script></body></html>

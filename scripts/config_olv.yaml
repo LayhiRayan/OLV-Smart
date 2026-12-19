@@ -1,0 +1,53 @@
+# Configuration pour D:\projet_olv  (noms de classes lus dans vos data.yaml)
+output: D:/projet_olv/data/merged_v1
+seed: 42
+split: {train: 0.70, val: 0.15, test: 0.15}
+phash_threshold: 2
+
+# 6 classes de maladie. "Healthy" n'est PAS une classe : les feuilles saines
+# sont des images negatives (fichier d'etiquettes vide).
+classes:
+  - peacock_spot
+  - aculus
+  - anthracnose
+  - black_scale
+  - psyllid
+  - tuberculosis
+  - olive_fly          # mouche de l'olivier (images 'mouche*' du dataset du prof)
+
+# L'ordre = priorite en cas de doublon exact. Vraies boites d'abord.
+sources:
+  - name: prof_arina        # 1369 images, sans augmentation, 5 classes
+    type: yolo
+    path: D:/projet_olv/data/raw/prof_arina/Olive Tree Diseases.v1i.yolov11
+    file_class_rules:       # les images 'mouche*' sont etiquetees Anthracnose a tort
+      - {pattern: "^mouche", cls: olive_fly}
+    class_map:
+      Anthracnose: anthracnose
+      BlackScale: black_scale
+      OlivePeacockSpot: peacock_spot
+      Psyllid: psyllid
+      Tuberculosis: tuberculosis
+
+  - name: tfg               # 716 fichiers mais ~298 images reelles (augmentation x3 dans train)
+    type: yolo
+    path: D:/projet_olv/data/raw/tfg/Olive Tree Diseases.v1i.yolov11
+    rf_groups: true         # regroupe les copies augmentees (meme nom avant ".rf.")
+    collapse_rf: true       # ne garde qu'une copie par image source
+    class_map:
+      Anthracnose: anthracnose
+      Black scale: black_scale
+      Olive peacock spot: peacock_spot
+      Psyllid: psyllid
+      Russet mite: null                    # a decider avec un expert (aculus ?)
+      Tuberculosis - olive knot: tuberculosis
+
+  - name: cnn_turquie       # classification -> boite pleine image (a corriger ensuite)
+    type: folder
+    path: D:/projet_olv/data/raw/cnn_turquie/Exctarted
+    class_map:
+      Healthy: __background__
+      aculus_olearius: aculus
+      olive_peacock_spot: peacock_spot
+      train3: peacock_spot    # mapping reconstitue (non confirme par un expert)
+      train4: peacock_spot
