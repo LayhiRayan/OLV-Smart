@@ -82,4 +82,5 @@ def main():
     y = yaml.safe_load((src/'data.yaml').read_text()); y['path'] = str(dst.resolve()); y['train'] = 'images/train'; y['val'] = 'images/val'; y['test'] = 'images/test'
     (dst/'data.yaml').write_text(yaml.dump(y, allow_unicode=True))
     print('images créées:', made, '| boîtes ajoutées par classe:', n)
-main()
+if __name__ == '__main__':
+    main()
