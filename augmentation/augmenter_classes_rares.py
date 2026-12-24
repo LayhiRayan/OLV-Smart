@@ -5,6 +5,7 @@ import argparse, random, shutil, math
 from pathlib import Path
 import cv2, numpy as np, yaml
 NP = np.random.default_rng(42)
+EXACT = False
 RARES = {3: 2, 4: 6, 5: 4, 6: 8}   # classe -> nb de copies par image (black_scale, psyllid, tuberculosis, olive_fly)
 
 def read_lab(p):
@@ -32,19 +33,27 @@ def augment(img, labs, rng):
         img = img[:, ::-1]; boxes = [(c, w-x2, y1, w-x1, y2) for c, x1, y1, x2, y2 in boxes]
     if rng.random() < .5:
         img = img[::-1]; boxes = [(c, x1, h-y2, x2, h-y1) for c, x1, y1, x2, y2 in boxes]
-    # 2) rotation (angle libre) + zoom, boîte = enveloppe des 4 coins tournés
-    ang = rng.uniform(-30, 30); sc = rng.uniform(0.85, 1.25)
-    M = cv2.getRotationMatrix2D((w/2, h/2), ang, sc)
-    img = cv2.warpAffine(np.ascontiguousarray(img), M, (w, h), borderMode=cv2.BORDER_REFLECT)
-    nb = []
-    for c, x1, y1, x2, y2 in boxes:
-        pts = np.array([[x1,y1,1],[x2,y1,1],[x2,y2,1],[x1,y2,1]]).T
-        r = M @ pts
-        # réduit l'enveloppe pour limiter la boîte trop lâche (facteur ~ rotation)
-        bx1, by1, bx2, by2 = r[0].min(), r[1].min(), r[0].max(), r[1].max()
-        k = abs(math.cos(math.radians(ang))) + abs(math.sin(math.radians(ang)))
-        cx, cy = (bx1+bx2)/2, (by1+by2)/2; bw, bh = (bx2-bx1)/k*1.08, (by2-by1)/k*1.08
-        nb.append(from_xyxy(c, cx-bw/2, cy-bh/2, cx+bw/2, cy+bh/2, w, h))
+    # 2) rotation: mode exact = multiples de 90 deg (boites exactes) ; sinon angle libre
+    if EXACT:
+        k = rng.choice([0, 1, 2, 3])
+        nb = []
+        for _ in range(k):
+            img = np.ascontiguousarray(np.rot90(img))  # 90 deg anti-horaire
+            h, w = img.shape[:2]  # nouvelles dimensions
+            boxes = [(c, y1, h - x2, y2, h - x1) for c, x1, y1, x2, y2 in boxes]  # (x,y)->(y, W_old-x), W_old = h_new
+        nb = [from_xyxy(c, x1, y1, x2, y2, img.shape[1], img.shape[0]) for c, x1, y1, x2, y2 in boxes]
+    else:
+        ang = rng.uniform(-30, 30); sc = rng.uniform(0.85, 1.25)
+        M = cv2.getRotationMatrix2D((w/2, h/2), ang, sc)
+        img = cv2.warpAffine(np.ascontiguousarray(img), M, (w, h), borderMode=cv2.BORDER_REFLECT)
+        nb = []
+        for c, x1, y1, x2, y2 in boxes:
+            pts = np.array([[x1,y1,1],[x2,y1,1],[x2,y2,1],[x1,y2,1]]).T
+            r = M @ pts
+            bx1, by1, bx2, by2 = r[0].min(), r[1].min(), r[0].max(), r[1].max()
+            k = abs(math.cos(math.radians(ang))) + abs(math.sin(math.radians(ang)))
+            cx, cy = (bx1+bx2)/2, (by1+by2)/2; bw, bh = (bx2-bx1)/k*1.08, (by2-by1)/k*1.08
+            nb.append(from_xyxy(c, cx-bw/2, cy-bh/2, cx+bw/2, cy+bh/2, w, h))
     # 3) photométrie
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv[..., 0] = (hsv[..., 0] + rng.uniform(-6, 6)) % 180
@@ -57,7 +66,8 @@ def augment(img, labs, rng):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); ap.add_argument('--dst', required=True)
-    ap.add_argument('--seed', type=int, default=42); a = ap.parse_args()
+    ap.add_argument('--seed', type=int, default=42); ap.add_argument('--exact', action='store_true', help='rotations 90 deg seulement'); a = ap.parse_args()
+    global EXACT; EXACT = a.exact
     src, dst = Path(a.src), Path(a.dst); rng = random.Random(a.seed)
     for sp in ('train', 'val', 'test'):
         (dst/'images'/sp).mkdir(parents=True, exist_ok=True); (dst/'labels'/sp).mkdir(parents=True, exist_ok=True)
