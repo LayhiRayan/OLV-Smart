@@ -2,7 +2,7 @@ import csv, collections, numpy as np
 from ultralytics import YOLO
 from sklearn.metrics import f1_score, accuracy_score, classification_report, confusion_matrix
 rows=[r for r in csv.DictReader(open('map.csv')) if r['old_split'] in ('test','val')]
-old=YOLO('old_yolov8n_cls_best.pt'); new=YOLO('/home/claude/olv_app/models/olv_yolo11n_loin.pt')
+old=YOLO('old_yolov8n_cls_best.pt'); new=YOLO('olv_yolo11n_loin.pt')
 NEW={0:'oeil_de_paon',1:'aculus_olearius'}
 res=[]
 for r in rows:
