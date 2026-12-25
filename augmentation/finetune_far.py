@@ -11,10 +11,11 @@ def main():
     ap.add_argument('--data', required=True)
     ap.add_argument('--name', default='ft_far_aug_v3')
     ap.add_argument('--project', default='D:/projet_olv/runs/ft')
+    ap.add_argument('--seed', type=int, default=42)
     a = ap.parse_args()
     m = YOLO(a.weights)
     m.train(data=a.data, imgsz=960, epochs=60, patience=15, batch=8, lr0=2e-4, optimizer='AdamW', cos_lr=True,
-            freeze=10, seed=42, project=a.project, name=a.name, workers=4, close_mosaic=10, degrees=15,
+            freeze=10, seed=a.seed, project=a.project, name=a.name, workers=4, close_mosaic=10, degrees=15,
             flipud=0.5, fliplr=0.5, scale=0.4, hsv_h=0.02, hsv_s=0.6, hsv_v=0.4)
     best = f'{a.project}/{a.name}/weights/best.pt'
     r = YOLO(best).val(data=a.data, split='test', imgsz=960, conf=0.001)
